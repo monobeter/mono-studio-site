@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>免費學苑 — MONO｜人生好好玩</title>
+<link rel="canonical" href="https://mono-ai-studio.netlify.app/free-academy.html" />
+<meta name="description" content="MONO 的免費學苑：免費音樂課、AI 影片比賽電子報、Podcast、96 間一頁式示範站，全部免費、持續更新；進階付費課與自研產品也都在這一頁。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF7F1; --bg2:#F3EDE2; --card:#FFFFFF; --card2:#FFFCF7;
+  --ink:#2B2620; --ink2:#5C5346; --muted:#8A7D6B;
+  --line:#E8DDCB; --line2:#DDD0B8;
+  --gold:#B9975B; --gold2:#C9A86A; --gold-soft:#F1E6D2;
+  --badge-sale:#7A5A2E; --badge-sale-bg:#F3E5C8;
+  --badge-free:#4F6B4A; --badge-free-bg:#E3EBDD;
+  --badge-soon:#6B5A7A; --badge-soon-bg:#EAE4F0;
+  --badge-plan:#7A6A4A; --badge-plan-bg:#EFE9DB;
+  --shadow:0 4px 24px rgba(80,64,32,.08), 0 1px 4px rgba(80,64,32,.06);
+  --shadow-hover:0 12px 32px rgba(80,64,32,.13);
+  --radius:18px;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#1E1B17; --bg2:#26221C; --card:#2A2620; --card2:#2E2A23;
+    --ink:#F0E9DB; --ink2:#CFC4AE; --muted:#A99B84;
+    --line:#3D362C; --line2:#4A4236;
+    --gold:#D2B078; --gold2:#C9A86A; --gold-soft:#3A3326;
+    --badge-sale-bg:#3D3320; --badge-free-bg:#2C3A2A; --badge-soon-bg:#342E42; --badge-plan-bg:#3A352A;
+    --shadow:0 4px 24px rgba(0,0,0,.35); --shadow-hover:0 12px 32px rgba(0,0,0,.45);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+
+/* Top nav */
+.topnav{max-width:1180px;margin:0 auto;padding:16px 20px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.topnav .brand{font-family:"Noto Serif TC",serif;font-weight:700;font-size:15px;letter-spacing:.03em}
+.topnav a{color:var(--ink2);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.topnav a:hover{color:var(--gold)}
+
+/* LINE float */
+.line-float{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:50;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 20px;border-radius:999px;background:#06C755;color:#fff;font-weight:700;font-size:14.5px;text-decoration:none;box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.line-float:active{transform:scale(.97)}
+
+/* Hero */
+.hero{max-width:1180px;margin:0 auto;padding:26px 20px 0}
+.eyebrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:var(--card);border-radius:999px;padding:6px 12px;font-size:12.5px;letter-spacing:.04em;color:var(--ink2)}
+.pill b{color:var(--gold);font-weight:700}
+h1{font-family:"Noto Serif TC",serif;font-size:clamp(34px,6vw,52px);line-height:1.15;margin:16px 0 10px;font-weight:700;letter-spacing:.01em}
+.promise{font-family:"Noto Serif TC",serif;font-size:clamp(18px,3vw,23px);color:var(--gold);margin:0 0 12px;font-weight:600}
+.sub{color:var(--ink2);font-size:15.5px;max-width:760px;margin:0}
+.sub strong{color:var(--ink)}
+.hero-cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:11px 22px;border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn:active{transform:scale(.98)}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:24px 0 4px}
+@media(max-width:640px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.stat .num{font-family:"Noto Serif TC",serif;font-size:27px;line-height:1.1;font-weight:700}
+.stat .lab{font-size:12.5px;color:var(--muted);margin-top:5px;letter-spacing:.03em;line-height:1.5}
+
+/* Sections */
+.wrap{max-width:1180px;margin:0 auto;padding:8px 20px 20px}
+section{margin-top:40px}
+.section-label{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 6px;flex-wrap:wrap}
+.section-label h2{font-family:"Noto Serif TC",serif;font-size:clamp(22px,3.4vw,28px);margin:0}
+.section-label .cnt{color:var(--muted);font-size:13px}
+.section-sub{color:var(--ink2);font-size:14.5px;margin:0 0 16px;max-width:780px}
+
+/* Filter chips */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
+.chip{border:1px solid var(--line2);background:var(--card);color:var(--ink2);border-radius:999px;padding:8px 16px;font-size:13.5px;font-weight:600;min-height:40px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+
+/* Cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:transform .18s, box-shadow .18s}
+.card:hover{transform:translateY(-2px);box-shadow:var(--shadow-hover)}
+.cover{height:128px;position:relative;display:flex;align-items:flex-end;padding:14px 16px;overflow:hidden}
+.cover .big{font-family:"Noto Serif TC",serif;font-size:46px;line-height:1;font-weight:700;color:rgba(255,255,255,.92);text-shadow:0 2px 12px rgba(0,0,0,.18)}
+.cover .cat{position:absolute;top:12px;left:12px;background:rgba(255,255,255,.92);color:#3A3226;border-radius:999px;padding:4px 10px;font-size:11.5px;font-weight:700;letter-spacing:.05em}
+.c-gold{background:linear-gradient(135deg,#C9A86A,#A67C3D)}
+.c-deep{background:linear-gradient(135deg,#3E3A32,#6B5D43)}
+.c-sage{background:linear-gradient(135deg,#7A8471,#55624E)}
+.c-terra{background:linear-gradient(135deg,#B07A5B,#8A5A3E)}
+.c-olive{background:linear-gradient(135deg,#8A8B6C,#5F6046)}
+.c-shop{background:linear-gradient(135deg,#9A7B4F,#6E5636)}
+.c-rose{background:linear-gradient(135deg,#B98A8A,#8F6565)}
+.c-mist{background:linear-gradient(135deg,#6E7A72,#47544C)}
+.card-body{padding:16px 16px 14px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card-body h3{font-family:"Noto Serif TC",serif;font-size:18.5px;line-height:1.35;margin:0}
+.desc{color:var(--ink2);font-size:13.8px;line-height:1.65;margin:0}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.tag{font-size:12px;border:1px solid var(--line);background:var(--bg2);border-radius:999px;padding:3px 9px;color:var(--ink2)}
+.card-foot{margin-top:auto;padding-top:12px;border-top:1px dashed var(--line);display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-weight:700;font-size:15px}
+.price small{display:block;font-weight:400;color:var(--muted);font-size:11.5px;line-height:1.45}
+.badge{font-size:12px;font-weight:700;border-radius:999px;padding:5px 10px;white-space:nowrap}
+.b-sale{background:var(--badge-sale-bg);color:var(--badge-sale)}
+.b-free{background:var(--badge-free-bg);color:var(--badge-free)}
+.b-soon{background:var(--badge-soon-bg);color:var(--badge-soon)}
+.b-plan{background:var(--badge-plan-bg);color:var(--badge-plan)}
+.act{margin-top:2px}
+.act a{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;background:var(--gold-soft);border:1px solid var(--line2);color:var(--ink);font-weight:700;font-size:13.5px;text-decoration:none}
+.act a:hover{border-color:var(--gold)}
+.act-note{color:var(--muted);font-weight:600;font-size:13px;line-height:1.55}
+.empty{display:none;text-align:center;padding:40px 20px;color:var(--muted);border:1px dashed var(--line2);border-radius:16px;background:var(--card)}
+
+/* Why free */
+.why{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:900px){.why{grid-template-columns:1fr}}
+.why-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.why-card .no{font-family:"Noto Serif TC",serif;font-size:15px;color:var(--gold);font-weight:700;letter-spacing:.1em}
+.why-card h3{font-family:"Noto Serif TC",serif;font-size:19px;margin:8px 0 8px}
+.why-card p{margin:0;color:var(--ink2);font-size:14.5px;line-height:1.75}
+
+/* About */
+.about{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);display:grid;grid-template-columns:1fr 1fr;gap:26px}
+@media(max-width:760px){.about{grid-template-columns:1fr}}
+.about h3{font-family:"Noto Serif TC",serif;font-size:22px;margin:0 0 10px}
+.about p{margin:0 0 10px;color:var(--ink2);font-size:14.5px;line-height:1.8}
+.about p strong{color:var(--ink)}
+.about .intro-line{font-family:"Noto Serif TC",serif;font-size:16.5px;font-weight:600;color:var(--gold);line-height:1.7}
+.story-link{margin-top:14px}
+.story-link a{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border-radius:999px;background:var(--gold-soft);border:1px solid var(--line2);color:var(--ink);font-weight:700;font-size:14px;text-decoration:none}
+.story-link a:hover{border-color:var(--gold)}
+.creds{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.creds li{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:11px 14px;font-size:14px}
+.creds li b{font-family:"Noto Serif TC",serif;font-size:17px;margin-right:8px}
+.creds li span{color:var(--ink2)}
+
+/* FAQ */
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.faq summary{cursor:pointer;padding:16px 18px;font-weight:700;font-size:15.5px;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:52px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"＋";color:var(--gold);font-size:18px;flex-shrink:0}
+.faq details[open ] summary::after{content:"－"}
+.faq .a{padding:0 18px 16px;color:var(--ink2);font-size:14.5px;line-height:1.75}
+.faq .a p{margin:0}
+
+footer{max-width:1180px;margin:0 auto;padding:28px 20px 40px;color:var(--muted);font-size:12.5px;text-align:center;line-height:1.8}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* shared nav (v57 multi) */
+.nav{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(18px,5vw,56px);background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:baseline;gap:12px;text-decoration:none}
+.brand .mono{font-family:"Noto Serif TC",serif;font-weight:700;font-size:26px;letter-spacing:.32em;line-height:1}
+.brand .sub{font-size:12px;letter-spacing:.24em;color:var(--ink2)}
+.nav-links{display:flex;align-items:center;gap:clamp(14px,3vw,34px);font-size:14px}
+.nav-links a{text-decoration:none;color:var(--ink2)}
+.nav-links a:hover{color:var(--gold)}
+.nav-links a.active{color:var(--ink);font-weight:700;border-bottom:2px solid var(--gold);padding-bottom:2px}
+.nav-cta{background:var(--ink);color:var(--bg)!important;padding:9px 20px;border-radius:999px;font-weight:700}
+@media(max-width:860px){.nav-links a:not(.nav-cta){display:none}.brand .sub{display:none}}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center}
+footer nav a{text-decoration:none;color:var(--muted)}
+footer nav a:hover{color:var(--gold)}
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="官網導覽">
+  <a class="brand" href="index.html"><span class="mono">MONO</span><span class="sub">AI 影像工作室</span></a>
+  <div class="nav-links">
+    <a href="index.html">首頁</a>
+    <a href="about.html">關於</a>
+    <a href="services.html">服務</a>
+    <a href="portfolio.html">作品集</a>
+    <a href="certificates.html">證書</a>
+    <a href="free-academy.html" class="active">免費學苑</a>
+    <a href="contact.html">聯絡</a>
+    <a class="nav-cta" href="https://line.me/R/oaMessage/@194mwdfd/" target="_blank" rel="noopener">LINE 諮詢</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="eyebrow">
+    <span class="pill">MONO｜人生好好玩 <b>免費學苑</b></span>
+    <span class="pill">本頁更新：2026-11-29</span>
+  </div>
+  <h1>免費的，先拿去用。</h1>
+  <p class="promise">先免費學會，再決定要不要花錢。</p>
+  <p class="sub">這裡放的是我每天自己在用的 AI 方法，先全部免費公開：<strong>免費音樂課、AI 影片比賽電子報、Podcast、96 間一頁式示範站</strong>，想到新的就補上來、過時的就換掉，持續更新。想再進階，往下是我自己研發的付費課與產品，老實標價，慢慢挑。</p>
+  <div class="hero-cta">
+    <a class="btn" href="#free">先逛免費區</a>
+    <a class="btn ghost" href="#paid">看付費課與產品</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><div class="num">7 項</div><div class="lab">免費資源</div></div>
+    <div class="stat"><div class="num">96 間</div><div class="lab">一頁式示範站，免費參觀</div></div>
+    <div class="stat"><div class="num">348 組</div><div class="lab">LINE 貼圖販售中（NT$42／組）</div></div>
+    <div class="stat"><div class="num">24 集</div><div class="lab">Podcast 第一季，免費收聽</div></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="free" aria-labelledby="freeTitle">
+    <div class="section-label"><h2 id="freeTitle">免費區 — 免費拿</h2><span class="cnt" id="freeCount"></span></div>
+    <p class="section-sub">每一項都寫清楚怎麼拿：能直接點開的就點開，要留 Email 領取的會標出來。</p>
+    <div class="filters" id="freeFilters" role="group" aria-label="依類型篩選免費資源"></div>
+    <div class="grid" id="freeGrid"></div>
+    <div class="empty" id="freeEmpty">這一類目前沒有項目，看看其他分類。</div>
+  </section>
+
+  <section aria-labelledby="whyTitle">
+    <div class="section-label"><h2 id="whyTitle">為什麼免費？</h2></div>
+    <p class="section-sub">兩個理由，老實講，不藏。</p>
+    <div class="why">
+      <div class="why-card">
+        <div class="no">理由一</div>
+        <h3>AI 變太快，免費才能一直更新</h3>
+        <p>AI 工具每個月都在改版，收費的課會想太多、慢慢拍，拍好時工具已經改了。免費就不一樣：想到什麼拍什麼，舊的下架、新的補上，這個學苑永遠不會「完結」，只會一直長新東西。</p>
+      </div>
+      <div class="why-card">
+        <div class="no">理由二</div>
+        <h3>先讓妳做出第一個成果</h3>
+        <p>免費音樂課讓妳做出第一首自己的歌，檢查清單讓妳發佈前先自保。先動手做出東西，妳才會知道自己接著想學什麼——那比先買一堂課重要。</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="aboutTitle">
+    <div class="section-label"><h2 id="aboutTitle">關於 MONO</h2></div>
+    <div class="about">
+      <div>
+        <h3>讓普通人用 AI 賺錢的 MONO</h3>
+        <p>我是<strong>張詩彤（MONO）</strong>，個人品牌「MONO｜人生好好玩」，同時經營 B2B 的 <strong>MONO AI 影像工作室</strong>（一張照片變一支廣告，幫店家做 AI 廣告）。</p>
+        <p class="intro-line">我就是那個普通人：單身帶大女兒，靠 AI 賺到第一筆小錢。現在把路畫給你走。</p>
+        <p>我走的路很普通：自己先試、先踩坑，再把試出來的路整理成普通人照著就能走的方法。工具從免費、低價起手，每天花的時間不多也能走——這是這個學苑所有內容的設計原則。</p>
+        <p>賣結果，不賣心態。這裡的每一項東西，都是我自己正在用、正在賣、或正在教的。</p>
+        <div class="story-link"><a href="about.html">我的故事：《為什麼我要教人 AI？》→</a></div>
+      </div>
+      <ul class="creds">
+        <li><b>348 組</b><span>LINE 貼圖販售中，朝更多組邁進</span></li>
+        <li><b>96 間</b><span>一頁式示範站完成上線，給小店家挑版型</span></li>
+        <li><b>第 31 天</b><span>《AI 資產重建手冊》每天備份，不間斷</span></li>
+        <li><b>24 集</b><span>Podcast《AI 高手這樣用》第一季・更新中（EP24 預定 2027-01-01）</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="paid" aria-labelledby="paidTitle">
+    <div class="section-label"><h2 id="paidTitle">付費區 — 我自己研發的課與產品</h2><span class="cnt" id="paidCount"></span></div>
+    <p class="section-sub">販售中的點按鈕直接到商品頁；還沒開賣的會標明狀態。</p>
+    <div class="filters" id="paidFilters" role="group" aria-label="依狀態篩選付費項目"></div>
+    <div class="grid" id="paidGrid"></div>
+    <div class="empty" id="paidEmpty">這一類目前沒有項目，看看其他分類。</div>
+  </section>
+
+  <section class="faq" aria-labelledby="faqTitle">
+    <div class="section-label"><h2 id="faqTitle">常見問題</h2></div>
+    <details>
+      <summary>免費區真的不用錢嗎？</summary>
+      <div class="a"><p>真的。免費區 7 項全部免費。YouTube、Podcast、示範站、方格子直接點開就能看；音樂課與檢查清單加入官方 LINE 就能領取；電子報留 Email 訂閱，我有新東西時會寄給妳，不想收信隨時可退訂。</p></div>
+    </details>
+    <details>
+      <summary>推薦朋友可以拿到下一門免費課嗎？</summary>
+      <div class="a"><p>可以。推薦 1 位朋友加入官方 LINE（@194mwdfd），請他傳一句「我是ＯＯＯ介紹的」（ＯＯＯ填你的名字），我們確認後就把《AI 影片比賽電子報》付費版第一期私訊給你。一個人限領一次；之後的免費課也是同樣方式解鎖。</p></div>
+    </details>
+    <details>
+      <summary>免費音樂課什麼時候上？怎麼參加？</summary>
+      <div class="a"><p>2026-11-28（六）到 11-30（一）共三天，每天 10:00、15:00、20:30 各重播一場 — 是同一支 47 分鐘預錄課，共 9 場，挑一場看即可。加入官方 LINE 輸入「xmas」，就會收到觀看連結。課裡會公開我做歌用的免費商用通道（ACE-Step），教妳做一首「送人的歌」。</p></div>
+    </details>
+    <details>
+      <summary>免費內容會更新嗎？還是放著就過時了？</summary>
+      <div class="a"><p>會更新，而且這正是做成免費的原因。AI 工具改版很快，免費區採「活的內容」：過時的下架、新的補上；AI 影片比賽電子報定期整理最新比賽資訊寄出。本頁最上方有標更新日期。</p></div>
+    </details>
+    <details>
+      <summary>免費跟付費差在哪裡？</summary>
+      <div class="a"><p>免費給妳觀念、工具和第一個成果，讓妳先確認這條路走得通；付費課是完整的系統：一步一步的步驟、模板、檢查清單，該陪跑的還有陪跑，把一條變現路線從頭走到尾。先逛免費區，覺得合用再考慮付費，不用急。</p></div>
+    </details>
+    <details>
+      <summary>付費課怎麼買？買完怎麼上課？</summary>
+      <div class="a"><p>販售中的項目點卡片按鈕會到 Gumroad 商品頁，刷卡購買後由平台自動交付（影片連結、檔案直接寄到妳的 Email），不用等我手動寄。還沒開賣的會標「製作中」或開賣日期，到了再來買就好。</p></div>
+    </details>
+  </section>
+
+</main>
+
+<footer>
+  MONO｜人生好好玩 · 免費學苑<br>
+  <nav>
+    <a href="index.html">首頁</a>
+    <a href="about.html">關於</a>
+    <a href="services.html">服務</a>
+    <a href="portfolio.html">作品集</a>
+    <a href="certificates.html">證書</a>
+    <a href="free-academy.html">免費學苑</a>
+    <a href="contact.html">聯絡</a>
+  </nav>
+  個人品牌 MONO｜人生好好玩（YouTube @monotogether）× MONO AI 影像工作室<br>
+  本頁更新：2026-11-29 · 價格與場次以各商品頁最新公告為準
+</footer>
+
+<a class="line-float" id="lineFloat" href="https://line.me/R/oaMessage/@194mwdfd/" target="_blank" rel="noopener">LINE 聊聊</a>
+
+<script>
+var LINE_OA = "https://line.me/R/ti/p/@194mwdfd";
+
+var FREE = [
+ {big:"樂", cover:"c-sage", cat:"免費課", type:"course", title:"免費聖誕 AI 音樂課",
+  desc:"用我「做 10 首聖誕歌」的實作當教材：教妳做歌、做有版權的音樂 MV、認識 Suno 以外的 AI 音樂工具與可上架平台。課上公開免費商用通道 ACE-Step，學做一首「送人的歌」。",
+  tags:["2026-11-28 – 11-30","每天 10:00／15:00／20:30","47 分鐘預錄課・三天重播 9 場，挑一場看即可"],
+  badge:"限時免費", badgeCls:"b-free", price:"免費",
+  act:{label:"加入 LINE 輸入「xmas」領連結 →", url:LINE_OA}},
+ {big:"報", cover:"c-terra", cat:"電子報", type:"read", title:"AI 影片比賽電子報",
+  desc:"《MONO 的 AI 變現筆記》：定期整理全世界最新的 AI 影片比賽 — 名稱、截止日、獎金、資格與注意事項。台灣目前沒有人定期整理這一塊，這份就是來補這個空缺的。",
+  tags:["免費訂閱","比賽總覽＋截止提醒"],
+  badge:"免費訂閱", badgeCls:"b-free", price:"免費",
+  act:{label:"訂閱電子報 →", url:"https://monos-newsletter-e7ac8f.beehiiv.com/subscribe"}},
+ {big:"聲", cover:"c-mist", cat:"Podcast", type:"listen", title:"《AI 高手這樣用》第一季",
+  desc:"Podcast 節目第一季全 24 集：每一集拆一個 AI 高手真正的工作方式，給普通人能直接照做的做法。每週一、三、五更新，2027-01-01 EP24 收官。",
+  tags:["全 24 集","Firstory 免費收聽","每週一／三／五","每天 06:00 AI 日報"],
+  badge:"免費收聽", badgeCls:"b-free", price:"免費",
+  act:{label:"打開 Firstory 收聽 →", url:"https://cmvqq0tem0aj701yo8aza270v.firstory.cc"}},
+ {big:"影", cover:"c-rose", cat:"YouTube", type:"listen", title:"YouTube 教學頻道",
+  desc:"「MONO｜人生好好玩」YouTube 頻道：AI 工具實測、變現方法與我的每日實作記錄，全部公開免費看，新片持續上架中。",
+  tags:["@monotogether","實測＋實作記錄","持續更新"],
+  badge:"免費觀看", badgeCls:"b-free", price:"免費",
+  act:{label:"前往 YouTube 頻道 →", url:"https://www.youtube.com/@monotogether"}},
+ {big:"站", cover:"c-shop", cat:"示範站", type:"browse", title:"一頁式示範站 96 間",
+  desc:"我為小店做的一頁式網站示範合集：餐飲、美容、零售、顧問、治療、書店……96 間不同行業的完整示範頁，免費參觀。想幫自己的店做一頁，先來這裡挑喜歡的版型。",
+  tags:["96 間已上線","多行業版型","免費參觀"],
+  badge:"免費參觀", badgeCls:"b-free", price:"免費",
+  act:{label:"打開示範站合集 →", url:"https://monobeter.github.io/mono-demo-sites"}},
+ {big:"檢", cover:"c-deep", cat:"檢查清單", type:"read", title:"《AI 創作自保檢查清單》",
+  desc:"發佈 AI 作品之前，先照這張清單逐項檢查：授權來源、平台規則、商用範圍、備份存證。作品被檢舉、帳號被鎖之前，先把該留的證據留好。",
+  tags:["發佈前逐項檢查","授權＋存證","創作者自保"],
+  badge:"免費領取", badgeCls:"b-free", price:"免費",
+  act:{label:"加入 LINE 領取清單 →", url:LINE_OA}},
+ {big:"文", cover:"c-terra", cat:"專欄文章", type:"read", title:"每日 AI 快訊＋方格子專欄",
+  desc:"我在方格子寫的長文專欄：AI 變現的完整思路、實作覆盤與踩坑記錄，免費公開閱讀。每天 06:00 的每日 AI 快訊也在方格子同步更新。想先用讀的認識我，從這裡開始最划算。",
+  tags:["30 篇長文","免費公開","變現思路＋覆盤"],
+  badge:"免費閱讀", badgeCls:"b-free", price:"免費",
+  act:{label:"到方格子看專欄 →", url:"https://vocus.cc/salon/6a1ead329da94e81ec6c4573"}}
+];
+
+var PAID = [
+ {big:"享", cover:"c-deep", cat:"活動門票", status:"sale", title:"12/12 分享會門票",
+  desc:"旗艦課《Muse 自動賺錢系統》的招生起點分享會：現場講完整變現路徑與旗艦課內容，早鳥價只在分享會開放。前 10 位購票加送《第一個案子提案包》（報價單模板、提案範本、報價話術）。",
+  tags:["2026-12-12","旗艦課早鳥入口","前 10 名加送提案包"],
+  badge:"販售中", badgeCls:"b-sale", price:"NT$299", priceNote:"Gumroad 購票・自動交付",
+  act:{label:"到 Gumroad 買門票 →", url:"https://monoaistudio.gumroad.com/l/gvsjrrq"}},
+ {big:"旗", cover:"c-deep", cat:"旗艦課", status:"soon", title:"Muse 自動賺錢系統",
+  desc:"我的旗艦課。妳買的不是 7 堂課，是 52 天後自己會用 Muse 賺錢的能力：AI 團隊與工作流、AI 廣告接案、一魚多吃分發、接案到月包、開自己的第一堂課，把變現做成系統。含加餐模組《AI 資產保險箱》。",
+  tags:["7 堂課＋加餐模組","52 天陪跑版","中年女性／創作者／小店家"],
+  badge:"12/12 分享會招生", badgeCls:"b-soon", price:"自學 NT$12,800", priceNote:"陪跑 NT$32,800｜分享會早鳥 9,800／26,800",
+  act:{note:"12/12 分享會現場開放早鳥報名 — 先買門票卡位", label:"先買 12/12 分享會門票 →", url:"https://monoaistudio.gumroad.com/l/gvsjrrq"}},
+ {big:"貼", cover:"c-gold", cat:"變現入門課", status:"sale", title:"零成本貼圖變現課",
+  desc:"零成本起步：用 ChatGPT 一次生 40 張貼圖，走完切格、去背、疊字、品管到送審上架，做出第一組能賣的 LINE 貼圖。8 堂預錄課，隨時報名、隨時開始學，沒有下一班。完成第一組並上架成功，加碼贈《Muse 貼圖助手指令包》。",
+  tags:["8 堂預錄課","隨時報名・隨時開始","講義＋V2 提示詞全文"],
+  badge:"販售中", badgeCls:"b-sale", price:"早鳥 NT$880", priceNote:"早鳥至 11/28｜之後 NT$5,800",
+  act:{label:"到 Gumroad 報名 →", url:"https://monoaistudio.gumroad.com/l/zhnyjn"}},
+ {big:"書", cover:"c-terra", cat:"國際市場課", status:"soon", title:"書封製作＋上架國際課",
+  desc:"把書封做成賣到全世界的數位商品：書封設計與製作、國際平台上架流程、賣斷制的定價與補貨節奏。6 堂短課（每堂約 4 分鐘）已錄製完成，正在做上架準備。",
+  tags:["6 堂短課已完成","國際平台上架","賣斷制書封"],
+  badge:"即將開課", badgeCls:"b-soon", price:"NT$5,800", priceNote:"早鳥 NT$3,880",
+  act:{note:"上架準備中 — 加入 LINE 等開課通知", label:"加入官方 LINE 等通知 →", url:LINE_OA}},
+ {big:"冊", cover:"c-shop", cat:"電子書", status:"sale", title:"《創作者開課實戰手冊》",
+  desc:"電子書 1：把妳會的東西做成一堂能賣的課 — 從選題、課綱、定價到上架販售的完整實戰手冊，照著做就能開出自己的第一堂課。另有英文版 The Creator Course Launch Playbook（US$149）賣向美國市場。",
+  tags:["中文版・Gumroad 自動交貨","英文版 US$149","開課全流程"],
+  badge:"販售中", badgeCls:"b-sale", price:"NT$4,880", priceNote:"Gumroad 購買・自動交付",
+  act:{label:"到 Gumroad 看電子書 →", url:"https://monoaistudio.gumroad.com/l/zwpodp"}},
+ {big:"技", cover:"c-olive", cat:"技能包", status:"sale", title:"MONO AI 技能包",
+  desc:"把我每天在用的 AI 工作流程打包成技能包：裝上就能用的指令與流程，三個版本依深度選擇，從入門到完整產線。",
+  tags:["三個版本","NT$1,600／3,800／7,800","裝上即用"],
+  badge:"販售中", badgeCls:"b-sale", price:"NT$1,600 起", priceNote:"Gumroad 購買・自動交付",
+  act:{label:"到 Gumroad 看技能包 →", url:"https://monoaistudio.gumroad.com/l/wfsbq"}},
+ {big:"封", cover:"c-terra", cat:"數位商品", status:"sale", title:"書封商品（210 張上架中）",
+  desc:"我做的預製書封在 Gumroad 販售中：210 張已上架、85 張庫存，US$69／89，賣斷制 — 賣出即下架，買到的就是妳專屬的那一張。寫書、出電子書的人先來逛逛。",
+  tags:["210 張上架＋85 張庫存","賣斷制・售出下架","US$69／89"],
+  badge:"販售中", badgeCls:"b-sale", price:"US$69 起", priceNote:"Gumroad 商店・自動交貨",
+  act:{label:"到 Gumroad 商店逛書封 →", url:"https://monoaistudio.gumroad.com/"}},
+ {big:"圖", cover:"c-rose", cat:"LINE 貼圖", status:"sale", title:"LINE 貼圖（348 組販售中）",
+  desc:"我自己做的 LINE 貼圖已上架 348 組：女孩日常、職業系列、阿公阿嬤、貓狗寵物、節慶主題，每組 40 張、NT$42。這也是貼圖課學員做出第一組貼圖之前，先來逛逛的成品牆。",
+  tags:["348 組販售中","每組 40 張","NT$42／組"],
+  badge:"販售中", badgeCls:"b-sale", price:"NT$42／組", priceNote:"LINE 商店購買・直接套用",
+  act:{label:"到 LINE 商店看貼圖 →", url:"https://store.line.me/stickershop/author/6788157/zh-Hant"}},
+ {big:"諮", cover:"c-mist", cat:"1 對 1 諮詢", status:"sale", title:"1 對 1 諮詢",
+  desc:"一小時的 1 對 1 諮詢，把妳的 AI 變現問題一次問清楚：卡在哪一步、工具怎麼選、第一步先做什麼，都在這通電話裡排好。LINE 語音通話，不用露臉。",
+  tags:["1 小時","LINE 語音・不露臉","年末感恩價至 12/31"],
+  badge:"販售中", badgeCls:"b-sale", price:"NT$1,111", priceNote:"年末感恩價至 12/31｜2027/1/1 起恢復 NT$2,222",
+  act:{label:"到 Cal.com 預約諮詢 →", url:"https://cal.com/mono-ai-consult/ai-monetization-consult"}},
+ {big:"新", cover:"c-olive", cat:"新課預告", status:"plan", title:"即將上架",
+  desc:"正在準備中的新內容：LINE OA 自動回覆課、一頁式網站課、《普通人版 AI 備份法》模板包。開賣時間還沒定，先訂閱電子報，開賣第一時間通知妳。",
+  tags:["LINE OA 自動回覆課","一頁式網站課","備份法模板包"],
+  badge:"籌備中", badgeCls:"b-plan", price:"尚未定價", priceNote:"開賣時以電子報通知",
+  act:{label:"訂閱電子報等開賣通知 →", url:"https://monos-newsletter-e7ac8f.beehiiv.com/subscribe"}}
+];
+
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+
+function cardHTML(item){
+  var tags = item.tags.map(function(t){return '<span class="tag">'+esc(t)+'</span>'}).join("");
+  var act = "";
+  if(item.act){
+    var parts = "";
+    if(item.act.note){ parts += '<div class="act-note">'+esc(item.act.note)+'</div>'; }
+    if(item.act.url){ parts += '<div class="act"><a href="'+item.act.url+'" target="_blank" rel="noopener">'+esc(item.act.label)+'</a></div>'; }
+    act = parts;
+  }
+  return '<article class="card">'
+    + '<div class="cover '+item.cover+'"><span class="cat">'+esc(item.cat)+'</span><span class="big">'+esc(item.big)+'</span></div>'
+    + '<div class="card-body"><h3>'+esc(item.title)+'</h3>'
+    + '<p class="desc">'+esc(item.desc)+'</p>'
+    + '<div class="meta">'+tags+'</div>'
+    + act
+    + '<div class="card-foot"><div class="price">'+esc(item.price)+(item.priceNote?'<small>'+esc(item.priceNote)+'</small>':'')+'</div>'
+    + '<span class="badge '+item.badgeCls+'">'+esc(item.badge)+'</span></div>'
+    + '</div></article>';
+}
+
+function renderGrid(gridId, emptyId, countId, items, countSuffix){
+  var grid = document.getElementById(gridId);
+  grid.innerHTML = items.map(cardHTML).join("");
+  document.getElementById(emptyId).style.display = items.length ? "none" : "block";
+  document.getElementById(countId).textContent = "共 " + items.length + " 項" + countSuffix;
+}
+
+function setupFilters(btnWrapId, defs, onPick){
+  var wrap = document.getElementById(btnWrapId);
+  defs.forEach(function(d, i){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = d.label;
+    b.setAttribute("aria-pressed", i === 0 ? "true" : "false");
+    b.addEventListener("click", function(){
+      var chips = wrap.querySelectorAll(".chip");
+      for(var j=0;j<chips.length;j++){ chips[j].setAttribute("aria-pressed","false"); }
+      b.setAttribute("aria-pressed","true");
+      onPick(d.key);
+    });
+    wrap.appendChild(b);
+  });
+}
+
+var FREE_FILTERS = [
+  {key:"all", label:"全部"},
+  {key:"course", label:"課程"},
+  {key:"listen", label:"聽的・看的"},
+  {key:"read", label:"讀的"},
+  {key:"browse", label:"逛的・拿的"}
+];
+setupFilters("freeFilters", FREE_FILTERS, function(key){
+  var items = key === "all" ? FREE : FREE.filter(function(x){return x.type === key});
+  renderGrid("freeGrid","freeEmpty","freeCount", items, "・免費");
+});
+renderGrid("freeGrid","freeEmpty","freeCount", FREE, "・免費");
+
+var PAID_FILTERS = [
+  {key:"all", label:"全部"},
+  {key:"sale", label:"販售中"},
+  {key:"soon", label:"即將開賣"},
+  {key:"plan", label:"籌備中"}
+];
+setupFilters("paidFilters", PAID_FILTERS, function(key){
+  var items = key === "all" ? PAID : PAID.filter(function(x){return x.status === key});
+  renderGrid("paidGrid","paidEmpty","paidCount", items, "");
+});
+renderGrid("paidGrid","paidEmpty","paidCount", PAID, "");
+
+/* LINE 浮動按鈕：手機點開改走 line:// 轉址，直接開 LINE App */
+(function(){
+  var a = document.getElementById("lineFloat");
+  if(a && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)){
+    a.href = "line://oaMessage/@194mwdfd/";
+    a.removeAttribute("target");
+  }
+})();
+</script>
+</body>
+</html>
